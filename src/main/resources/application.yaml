@@ -1,15 +1,20 @@
 spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+
   application:
     name: mediexplain
 
-  # PostgreSQL Database Configuration
+
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/mediexplain}
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
-    # HikariCP Connection Pool
+
     hikari:
       maximum-pool-size: 10
       minimum-idle: 2
@@ -17,7 +22,7 @@ spring:
       connection-timeout: 30000
       max-lifetime: 1800000
 
-  # JPA and Hibernate Configuration
+
   jpa:
     hibernate:
       ddl-auto: validate
@@ -29,7 +34,7 @@ spring:
         jdbc:
           time_zone: UTC
 
-  # Flyway Configuration
+
   flyway:
     enabled: false
 
@@ -37,8 +42,13 @@ server:
   port: 8080
   servlet:
     context-path: /api/v1
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
 
-# Spring Boot Actuator
+
 management:
   endpoints:
     web:
@@ -48,9 +58,16 @@ management:
     health:
       show-details: never
 
-# Logging Configuration
+
 logging:
   level:
     root: INFO
     com.mediexplain: DEBUG
     org.hibernate.SQL: INFO
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+server:
+  address: 127.0.0.1

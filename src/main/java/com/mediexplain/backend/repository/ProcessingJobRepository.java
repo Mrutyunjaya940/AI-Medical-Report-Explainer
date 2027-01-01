@@ -20,7 +20,7 @@ public interface ProcessingJobRepository extends JpaRepository<ProcessingJob, UU
               and j.available_at <= current_timestamp and j.attempts < j.max_attempts
               and (j.revision_number is null or j.revision_number = r.current_revision)
             order by j.available_at, j.created_at, j.id
-            limit 1 for update of j skip locked
+            limit 1 for update of r, j skip locked
             """, nativeQuery = true)
     @Transactional(propagation = Propagation.MANDATORY)
     Optional<ProcessingJob> lockNextQueued();

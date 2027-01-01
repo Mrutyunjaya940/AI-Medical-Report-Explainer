@@ -5,6 +5,6 @@ import java.util.UUID;
 
 public record FeedbackRequest(
         UUID explanationId,
-        @NotBlank String category,
-        String comment
+        @NotBlank @jakarta.validation.constraints.Size(max=64) String category,
+        @jakarta.validation.constraints.Size(max=2000) String comment
 ) {}

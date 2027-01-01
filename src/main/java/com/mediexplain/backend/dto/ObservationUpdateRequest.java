@@ -12,7 +12,7 @@ import java.util.List;
 public record ObservationUpdateRequest(
         @NotNull @Positive Integer revisionNumber,
         @NotNull @PositiveOrZero Long lockVersion,
-        @NotEmpty List<@NotNull @Valid ObservationCorrectionRequest> corrections
+        @NotEmpty @jakarta.validation.constraints.Size(max=100) List<@NotNull @Valid ObservationCorrectionRequest> corrections
 ) {
     public ObservationUpdateRequest {
         if (corrections != null) corrections = Collections.unmodifiableList(new ArrayList<>(corrections));

@@ -6,9 +6,9 @@ import java.util.UUID;
 
 public record ObservationCorrectionRequest(
         @NotNull UUID observationId,
-        @NotBlank String originalTestName,
-        @NotBlank String rawValue,
-        String rawUnit,
-        String rawReferenceRange,
+        @NotBlank @jakarta.validation.constraints.Size(max=128) String originalTestName,
+        @NotBlank @jakarta.validation.constraints.Size(max=128) String rawValue,
+        @jakarta.validation.constraints.Size(max=128) String rawUnit,
+        @jakarta.validation.constraints.Size(max=128) String rawReferenceRange,
         @NotNull Boolean reviewed
 ) {}

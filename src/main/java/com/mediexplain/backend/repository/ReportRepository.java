@@ -12,6 +12,7 @@ public interface ReportRepository extends JpaRepository<Report, UUID> {
 
     Optional<Report> findByIdAndOwnerId(UUID id, UUID ownerId);
 
+    Page<Report> findByOwnerIdAndStatusNot(UUID ownerId, ReportStatus status, Pageable page);
     Page<Report> findByOwnerId(UUID ownerId, Pageable page);
 
     Page<Report> findByOwnerIdAndStatus(UUID ownerId, ReportStatus status, Pageable page);
